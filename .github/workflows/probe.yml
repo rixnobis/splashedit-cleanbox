@@ -25,7 +25,7 @@ jobs:
           ./splashedit --screenshot ../editor.png --size 1600x960 --frames 10 --key f5 --wait 8000 > ../run.log 2>&1; echo "exit=$?" >> ../run.log
           cat ../run.log
           screencapture -x ../desktop.png || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: macos
@@ -67,6 +67,6 @@ jobs:
           $dumpbin = Get-ChildItem -Recurse "C:\Program Files\Microsoft Visual Studio" -Filter dumpbin.exe | Where-Object FullName -match 'Hostx64\\x64' | Select-Object -First 1
           Get-ChildItem -Recurse C:\probe -Include splashedit.exe,pcsx-redux.main | ForEach-Object { "== $($_.Name)"; & $dumpbin.FullName /dependents $_.FullName } *> C:\probe\imports.log
           Get-Content C:\probe\imports.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: windows, path: "C:/probe/*.log" }
